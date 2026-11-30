@@ -154,9 +154,9 @@ Informative images require meaningful supplied alt text; decorative images use `
 
 Do not invent crop/object-fit, aspect-ratio, `srcset`/`sizes`/`picture`/`source` or background-image systems unless a canonical module owns that verified exception.
 
-## Blueprint demo media
+## Blueprint media
 
-The neutral Blueprint uses the three explicitly approved real demo photos specified in `blueprint-page.md`. Retain the canonical `img` elements, containers, dimensions, classes and image roles. The previous Blueprint-only permission to remove those images is retired for new builds. Shared approved demo assets do not merge Blueprint and CF content modes. Do not add empty URLs, replacement DOM, custom image systems or CSS.
+For the neutral Blueprint, preserve all three canonical image elements, containers, dimensions, classes and image roles. Use module placeholder URLs for open slots until hosted photos are provided. The Skill generates photos for open slots after draft readback; this is not an upload. The separate CF demo keeps its fixed media. Do not add empty URLs, replacement DOM, custom image systems or CSS.
 
 ## Colors and surfaces
 
