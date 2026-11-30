@@ -48,6 +48,11 @@ class LoftSnlTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(build(CORE), 'loft-snl')
 
+    def test_contact_uses_canonical_weak_surface(self):
+        contact = self.contact()
+        self.assertIn('<section id="loft-contact-form" class="lpb-surface--weak">', contact)
+        self.assertNotIn('lp-full-bleed--bg-grey-light', contact)
+
     def test_contact_controls_cannot_be_enabled_or_submit(self):
         contact = self.contact()
         self.assertEqual(contact.count('<input '), 7)
