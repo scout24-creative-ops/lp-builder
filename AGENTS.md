@@ -33,7 +33,7 @@ Ein Modulauftrag umfasst zusammenhängend HTML, Modulgrenzen/Katalog, gegebenenf
 Entwicklungs-CSS/JS, Skill-Kopien sowie die notwendige Library-Anbindung. Neue
 Quellen in der Library aus `modules/` lesen; keine archivierte GPT-Bibliothek oder
 zweite öffentliche Library pflegen. Vorschauen direkt im Repo `design-library`
-regenerieren, prüfen und dort per PR veröffentlichen. Es gibt keinen separaten
+regenerieren, prüfen und dort nach dessen Freigaberegeln veröffentlichen. Es gibt keinen separaten
 Contentful-Library- oder repoübergreifenden Kopier-/Veröffentlichungsweg mehr.
 
 Neue Runtime-Logik ausschließlich unter `modules/contentful-runtime/` vorbereiten.
@@ -77,7 +77,4 @@ Integration, immer `site: "www"`. Magazinaufträge gehören zum getrennten Publi
 Bei reiner Einrichtung keine CMS-Writes. Kein produktiver Deploy aus lokalen
 Prüfungen ableiten, keine visuelle Prüfung ohne Nachweis behaupten.
 
-Änderungen über Branch und PR. Kein automatischer Merge, keine Secret- oder
-Berechtigungsänderung. Bestehende Skills und der AEM-GPT werden nicht durch einen
-Repo-Merge aktualisiert. Historische Anweisungen im Archiv sind keine Erlaubnis
-für heutige Aktionen.
+Beauftragte Änderungen nach den relevanten Prüfungen direkt nach `main` übernehmen; ein PR ist nicht erforderlich. Aktuellen Stand und den Remote-Commit verifizieren; bei Konflikten oder fehlgeschlagenen Prüfungen nicht pushen. Keine Berechtigungsänderungen oder separaten Live-Deploys daraus ableiten. Geschützte Runtime-Pfade bleiben unverändert. Bestehende Skills und der AEM-GPT werden nicht durch einen Repo-Commit aktualisiert. Historische Anweisungen sind keine Erlaubnis für heutige Aktionen.
