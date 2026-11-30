@@ -50,8 +50,19 @@ class LoftSnlTests(unittest.TestCase):
 
     def test_contact_uses_canonical_weak_surface(self):
         contact = self.contact()
-        self.assertIn('<section id="loft-contact-form" class="lpb-surface--weak">', contact)
+        self.assertIn('<section id="loft-contact-form" class="lpb-surface--weak"', contact)
         self.assertNotIn('lp-full-bleed--bg-grey-light', contact)
+
+    def test_contact_surface_paints_past_content_edges(self):
+        contact = self.contact()
+        self.assertIn('box-shadow:0 0 0 100vmax var(--color-background-weak)', contact)
+        self.assertIn('clip-path:inset(0 -100vmax)', contact)
+
+    def test_contact_rows_and_button_use_contentful_styles(self):
+        contact = self.contact()
+        for time in ('morgens', 'mittags', 'abends'):
+            self.assertRegex(contact, rf'<label class="[^"]*lpb-radius--card lpb-surface--default border" for="loft-rueckruf-{time}"')
+        self.assertRegex(contact, r'<button type="button" class="[^"]*lpb-surface--brand[^"]*"[^>]*disabled>Senden</button>')
 
     def test_contact_controls_cannot_be_enabled_or_submit(self):
         contact = self.contact()
