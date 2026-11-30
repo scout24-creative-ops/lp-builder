@@ -10,6 +10,10 @@ from urllib.parse import urlsplit
 
 DEMO = ('hero-split', 'steps-3col', 'teaser-split-image-right',
         'teaser-split-image-left', 'counter-animated', 'accordion')
+LOFT_CORE = ('hero-split', 'benefits-3col', 'teaser-split-image-right',
+             'teaser-split-image-left', 'teaser-split-image-right')
+LOFT_CONTACT = 'loft-snl-contact-demo'
+LOFT_ANCHOR = '#loft-contact-form'
 BLOCK = re.compile(r'<!--\s*LP_MODULE_START:\s*([\w-]+)\s*-->(.*?)'
                    r'<!--\s*LP_MODULE_END:\s*\1\s*-->', re.S)
 VOID = set('area base br col embed hr img input link meta param source track wbr'.split())
@@ -279,17 +283,35 @@ def validate(html, new_page=None):
                 re.fullmatch(r'lpb-spacer lpb-spacer--(?:xs|s|m|l|xl|xxl|3xl|4xl)', n.attrs['class'])):
             continue
         raise ValueError('Inhalt außerhalb vollständiger Modulmarker oder kanonischer Spacer')
-    if new_page and tuple(m[1] for m in blocks) != DEMO:
+    names = tuple(m[1] for m in blocks)
+    refs = Path(__file__).resolve().parents[1] / 'references'
+    if new_page == 'loft-snl':
+        if names not in (LOFT_CORE + (LOFT_CONTACT,),
+                         LOFT_CORE + ('counter-animated', LOFT_CONTACT)):
+            raise ValueError('LOFT SNL benötigt die eigene Modulreihenfolge und den Demo-Kontaktblock')
+        contact = BLOCK.fullmatch((refs / 'loft-snl-contact-demo.html').read_text().strip())
+        if not contact or contact[1] != LOFT_CONTACT:
+            raise ValueError('Ungültiger kanonischer LOFT-Demo-Kontaktblock')
+    elif new_page and names != DEMO:
         raise ValueError('Neue Demo benötigt die sechs kanonischen Module in Bauplan-Reihenfolge')
-    library = (Path(__file__).resolve().parents[1] / 'references/component-library.html').read_text()
+    library = (refs / 'component-library.html').read_text()
     canon = {m[1]: m[2] for m in BLOCK.finditer(library)}
     checked = []
     for m in blocks:
         name = m[1]
+        if name == LOFT_CONTACT:
+            if new_page != 'loft-snl' or m[2] != contact[2]:
+                raise ValueError('Demo-Kontaktblock nur unverändert im LOFT-SNL-Modus zulässig')
+            checked.append(name)
+            continue
         if name not in canon:
             raise ValueError('Unbekanntes Modul: ' + name)
         expected, actual = Parser(canon[name]).root, Parser(m[2]).root
         compare(expected, actual, name)
+        if new_page == 'loft-snl' and (name == 'hero-split' or name.startswith('teaser-split')):
+            ctas = [n for n in walk(actual) if n.tag == 'a' and n.has('lpb-button')]
+            if not ctas or any(n.attrs.get('href') != LOFT_ANCHOR for n in ctas):
+                raise ValueError('LOFT SNL: Projekt-CTAs müssen zum Demo-Kontaktbereich führen')
         if name == 'accordion':
             for item in [n for n in walk(actual) if n.has('accordion__item')]:
                 trigger, panel = item.children
@@ -317,7 +339,7 @@ def validate(html, new_page=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('html', type=Path)
-    p.add_argument('--new-page', choices=['cf', 'blueprint'])
+    p.add_argument('--new-page', choices=['cf', 'blueprint', 'loft-snl'])
     a = p.parse_args()
     try:
         checked = validate(a.html.read_text(), a.new_page)
