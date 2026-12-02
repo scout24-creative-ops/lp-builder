@@ -12,6 +12,8 @@ SOURCES = {
     'component-library.html': 'modules/component-library.html',
     'module-guards.md': 'modules/module-guards.md',
     'building-policy.md': 'templates/building-policy.md',
+    'loft-snl-page.md': 'templates/loft-snl-page.md',
+    'loft-snl-contact-demo.html': 'templates/loft-snl-contact-demo.html',
     'blueprint-page.md': 'templates/blueprint-page.md',
     'content-factory-lp-test-blueprint.md': 'templates/content-factory-lp-test-blueprint.md',
 }
