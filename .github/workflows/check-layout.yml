@@ -16,3 +16,6 @@ jobs:
       - run: npm install --no-save playwright && npx playwright install --with-deps chromium
       - run: python3 modules/contentful-runtime/releases/build_layout_v1.py --check
       - run: node modules/contentful-runtime/checks/test_layout.cjs
+      - run: python3 modules/contentful-runtime/releases/build_layout_v3.py --check
+      - run: node modules/contentful-runtime/checks/test_magazine_style_scope.cjs
+      - run: node modules/contentful-runtime/checks/test_magazine_style_browser.cjs

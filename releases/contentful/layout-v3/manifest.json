@@ -1,0 +1,16 @@
+{
+  "release": "contentful/layout-v3",
+  "stylesheet": "releases/contentful/layout-v3/lpbuilder-bridge.css",
+  "sha256": "119c6628618b31dc3a2b6b27708c6da513552815670a8eb31c86959cb6e625d3",
+  "bytes": 60324,
+  "base": {
+    "path": "releases/contentful/layout-v2/lpbuilder-bridge.css",
+    "sha256": "deae561698e6afcb89deaf83dc98f929b1ed894bf3381d07b2252aba9d66b03c"
+  },
+  "magazinePresentationPatch": {
+    "source": "modules/contentful-runtime/lpbuilder-bridge.css",
+    "sha256": "f723b89b96a63c81cd05799bc686cd635b38c8c6d95c7bfe4dce5311d3162afb"
+  },
+  "javascript": "runtime/contentful/lpbuilder-runtime.js",
+  "activation": "Verify the published asset, review the renderer URL change, then validate Magazine and www in Sandbox before removing duplicate inline rules."
+}
