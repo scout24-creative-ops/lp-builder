@@ -32,10 +32,13 @@ let browser;
     }
   }
   }
-  // Exercise article markup under the host reset without changing the frozen layout-v1 release.
+  // Exercise article markup under the host reset while checking the original layout-v1 baseline preserved in both files.
   const release=JSON.parse(fs.readFileSync(path.join(root,'releases/contentful/layout-v2/manifest.json'),'utf8'));
   const releasedBytes=fs.readFileSync(path.join(root,release.stylesheet));
-  const baseBytes=fs.readFileSync(path.join(root,release.base.path));
+  const activeBase=fs.readFileSync(path.join(root,release.base.path));
+  const magazineStart=activeBase.indexOf(Buffer.from('\n/* BEGIN MAGAZINE PRESENTATION */'));
+  assert.ok(magazineStart>0);
+  const baseBytes=activeBase.subarray(0,magazineStart);
   const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
   assert.equal(releasedBytes.byteLength,release.bytes);
   assert.equal(hash(releasedBytes),release.sha256);

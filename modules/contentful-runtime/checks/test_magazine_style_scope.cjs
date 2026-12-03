@@ -6,6 +6,14 @@ const base = fs.readFileSync(path.join(root, 'releases/contentful/layout-v2/lpbu
 const candidate = process.argv[2] ? fs.readFileSync(process.argv[2], 'utf8') : fs.readFileSync(path.join(root, 'releases/contentful/layout-v3/lpbuilder-bridge.css'), 'utf8');
 assert.ok(candidate.startsWith(base), 'The rules must preserve the layout-v2 baseline byte-for-byte');
 const patch = candidate.slice(base.length);
+const v1 = fs.readFileSync(path.join(root, 'releases/contentful/layout-v1/lpbuilder-bridge.css'));
+const originalLength = 58814;
+assert.equal(
+  require('node:crypto').createHash('sha256').update(v1.subarray(0, originalLength)).digest('hex'),
+  '923d6924375d34e9045761d9e9ce6557a27eefa28e00c2e6290c2cb282c657d0'
+);
+assert.equal(v1.subarray(originalLength).toString('utf8'), patch, 'Same approved Magazine-only block on the existing URL');
+
 const rules = [...patch.matchAll(/([^;{}]+)\{([^{}]+)\}/g)].map(([, selector, declarations]) => ({
   selectors: selector.replace(/\/\*[\s\S]*?\*\//g, '').trim().split(/,\s*/),
   declarations,

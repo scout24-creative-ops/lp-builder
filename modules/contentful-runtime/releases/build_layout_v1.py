@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the first immutable layout release without replacing protected assets."""
+"""Build layout-v1 with the approved Magazine-only extension; preserve protected assets."""
 import argparse
 import hashlib
 import json
@@ -12,6 +12,9 @@ DEST = 'releases/contentful/layout-v1/lpbuilder-bridge.css'
 MANIFEST = 'releases/contentful/layout-v1/manifest.json'
 BEGIN = '/* BEGIN GENERATED CONTENT FACTORY LAYOUT */'
 END = '/* END GENERATED CONTENT FACTORY LAYOUT */'
+MAGAZINE_BEGIN = '/* BEGIN MAGAZINE PRESENTATION */'
+MAGAZINE_END = '/* END MAGAZINE PRESENTATION */'
+BASELINE_SHA = '923d6924375d34e9045761d9e9ce6557a27eefa28e00c2e6290c2cb282c657d0'
 
 
 def digest(data):
@@ -30,6 +33,15 @@ def outputs():
         raise ValueError('Expected exactly one generated layout block')
     patch = (BEGIN + source.split(BEGIN, 1)[1].split(END, 1)[0] + END + '\n').encode()
     css = base + b'\n/* Contentful layout-v1: protected bridge plus layout alignment only. */\n' + patch
+    if digest(css) != BASELINE_SHA:
+        raise ValueError('The pre-Magazine layout-v1 baseline must remain byte-identical')
+    if source.count(MAGAZINE_BEGIN) != 1 or source.count(MAGAZINE_END) != 1:
+        raise ValueError('Expected exactly one Magazine presentation block')
+    start, end = source.index(MAGAZINE_BEGIN), source.index(MAGAZINE_END)
+    if end <= start:
+        raise ValueError('Magazine presentation markers are reversed')
+    magazine_patch = (source[start:end + len(MAGAZINE_END)] + '\n').encode()
+    css += b'\n' + magazine_patch
     manifest = {
         'release': 'contentful/layout-v1',
         'stylesheet': DEST,
@@ -37,9 +49,10 @@ def outputs():
         'bytes': len(css),
         'base': {'path': BASE, 'sha256': digest(base)},
         'layoutPatch': {'source': SOURCE, 'sha256': digest(patch)},
+        'magazinePresentationPatch': {'source': SOURCE, 'sha256': digest(magazine_patch), 'previousStylesheetSha256': BASELINE_SHA},
         'layout': json.loads((ROOT / 'modules/layout.json').read_text()),
         'javascript': 'runtime/contentful/lpbuilder-runtime.js',
-        'activation': 'Publish this asset first, verify its bytes, then review and deploy the renderer URL change. Existing URLs stay unchanged.',
+        'activation': 'This approved Magazine-only extension keeps the existing renderer URL. Verify the served bytes and Sandbox pages before removing inline duplicates.',
     }
     return {DEST: css, MANIFEST: (json.dumps(manifest, indent=2) + '\n').encode()}
 

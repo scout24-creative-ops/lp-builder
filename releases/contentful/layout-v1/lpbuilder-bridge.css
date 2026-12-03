@@ -717,3 +717,36 @@ dialog.lpb-editorial-author-dialog::backdrop { background: rgba(0,0,0,.56); }
   padding-right: var(--lpb-page-gutter);
 }
 /* END GENERATED CONTENT FACTORY LAYOUT */
+
+/* BEGIN MAGAZINE PRESENTATION */
+.lpb-editorial-ux-root .lpb-editorial-ux--article .lpb-editorial-article__sources-list a {
+  color: #333333;
+  text-decoration: underline;
+}
+
+.lpb-editorial-ux-root .lpb-editorial-ux--article .lpb-editorial-article__subline {
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.lpb-editorial-ux-root .lpb-editorial-ux--article .lpb-editorial-ux-reading__image,
+.lpb-editorial-ux-root .lpb-editorial-ux--home .lpb-editorial-ux-compact__image {
+  flex-basis: 128px;
+  width: 128px;
+  height: 72px;
+}
+
+.lpb-editorial-ux-root .lpb-editorial-ux--home .lpb-editorial-ux-card--home-lead .lpb-editorial-ux-card__image {
+  aspect-ratio: 16 / 9;
+}
+
+.lpb-editorial-ux-root .lpb-editorial-ux-plus .lpb-editorial-ux-plus__copy {
+  align-self: center;
+  padding-top: 0;
+}
+
+.lpb-editorial-ux-root .lpb-editorial-ux-plus a.lpb-button.lpb-button--filled-brand {
+  /* Preserve the approved label color against host link states. */
+  color: #333333 !important;
+}
+/* END MAGAZINE PRESENTATION */
