@@ -1,8 +1,8 @@
 {
   "release": "contentful/layout-v1",
   "stylesheet": "releases/contentful/layout-v1/lpbuilder-bridge.css",
-  "sha256": "923d6924375d34e9045761d9e9ce6557a27eefa28e00c2e6290c2cb282c657d0",
-  "bytes": 58814,
+  "sha256": "5eab9d2f6de9e3c872b0cd37f078ac5d903b72ef1e337c9b4a1c5e4b2ad5f178",
+  "bytes": 59817,
   "base": {
     "path": "runtime/contentful/lpbuilder-bridge.css",
     "sha256": "26f018bc0f3bb5c2f9e660ef2cba5a8a71b4c93e95c2ba33775bed51795867dc"
@@ -10,6 +10,11 @@
   "layoutPatch": {
     "source": "modules/contentful-runtime/lpbuilder-bridge.css",
     "sha256": "d136616a293dcf2f86e734ba534d90eb552f0b286f97a73c19cda74db8a37f0a"
+  },
+  "magazinePresentationPatch": {
+    "source": "modules/contentful-runtime/lpbuilder-bridge.css",
+    "sha256": "f723b89b96a63c81cd05799bc686cd635b38c8c6d95c7bfe4dce5311d3162afb",
+    "previousStylesheetSha256": "923d6924375d34e9045761d9e9ce6557a27eefa28e00c2e6290c2cb282c657d0"
   },
   "layout": {
     "generatedFrom": "design-system/tokens/brands/immoscout24.json#layout.lp",
@@ -39,5 +44,5 @@
     ]
   },
   "javascript": "runtime/contentful/lpbuilder-runtime.js",
-  "activation": "Publish this asset first, verify its bytes, then review and deploy the renderer URL change. Existing URLs stay unchanged."
+  "activation": "This approved Magazine-only extension keeps the existing renderer URL. Verify the served bytes and Sandbox pages before removing inline duplicates."
 }

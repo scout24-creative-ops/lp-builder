@@ -22,7 +22,8 @@ installierte GPT-/Skill-Konfiguration. Library-Veröffentlichung separat behande
 ## Versionierter Contentful-Layout-Release
 
 `releases/contentful/layout-v1/lpbuilder-bridge.css` ergänzt die unveränderte
-Bestands-Bridge ausschließlich um den zentral generierten Layoutblock. Die
+Bestands-Bridge um den zentral generierten Layoutblock und die unten
+beschriebene Magazin-Ergänzung. Die
 vorhandenen Editorial-/Autoren-Dialog-Stile bleiben erhalten. Die ganze
 Entwicklungs-Bridge ist bewusst kein Ersatz für die Bestandsauslieferung.
 
@@ -35,7 +36,8 @@ node modules/contentful-runtime/checks/test_layout.cjs
 ```
 
 Die Erzeugung überschreibt keinen abweichenden vorhandenen Release. Änderungen
-erfordern eine neue Version. `manifest.json` enthält Größe, SHA-256 und Herkunft.
+an der gemeinsamen Layoutbasis erfordern eine neue Version. `manifest.json`
+enthält Größe, SHA-256 und Herkunft.
 
 Aktivierung in dieser Reihenfolge:
 
@@ -69,4 +71,14 @@ Erst das veröffentlichte Asset gegen das Manifest prüfen, dann den Renderer
 gesondert umstellen. Die Sandbox-Abnahme umfasst neue und alte Artikel,
 eine Übersicht sowie eine normale LP. Erst danach identische Inline-Regeln
 gezielt aus Publisher-Vorlagen und Contentful-Entwürfen entfernen; keine
-Artikel veröffentlichen. layout-v1, layout-v2 und `runtime/` bleiben unverändert.
+Artikel veröffentlichen. layout-v2, layout-v3 und `runtime/` bleiben unverändert.
+
+### Magazin-Ergänzung an der bestehenden Bridge-URL
+
+Die freigegebene, ausschließlich auf Magazin-Elemente begrenzte Ergänzung
+wird auch an die exakt unveränderte bisherige layout-v1-Basis angehängt. Die
+URL und der Renderer bleiben gleich. Die Manifest-Prüfung sichert die
+bisherigen Bytes; der Scope-Test prüft den Anhang. Der bisherige Stand kann
+über Git wiederhergestellt werden. Nach der Pages-Auslieferung zuerst die
+tatsächlich abgerufenen Bytes prüfen. Keine Inline-Regeln entfernen, solange
+Browser noch die ältere Fassung laden können oder der Sandbox-Vergleich fehlt.
