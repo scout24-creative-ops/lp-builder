@@ -50,3 +50,23 @@ Aktivierung in dieser Reihenfolge:
 Ein Merge dieses Asset-PRs aktiviert die neue Version noch nicht in Contentful.
 Für einen Rollback die Renderer-CSS-URL auf den bisherigen unveränderten Pfad
 zurückstellen; alte oder neue Release-Dateien nicht löschen.
+
+## Magazin-Regeln in layout-v3
+
+`layout-v3` erweitert die geprüften Bytes von layout-v2 um genau einen
+Magazin-Block aus der Entwicklungs-Bridge. Die Regeln gelten nur unter
+`.lpb-editorial-ux-root`: Quellenliste, Artikel-Intro, kompakte Teaserbilder,
+News-Aufmacher und vorhandene Suchen+-Banner. Allgemeine Links, normale LPs
+und individuelle Medien- oder SVG-Styles bleiben unverändert.
+
+```sh
+python3 modules/contentful-runtime/releases/build_layout_v3.py --check
+node modules/contentful-runtime/checks/test_magazine_style_scope.cjs
+node modules/contentful-runtime/checks/test_magazine_style_browser.cjs
+```
+
+Erst das veröffentlichte Asset gegen das Manifest prüfen, dann den Renderer
+gesondert umstellen. Die Sandbox-Abnahme umfasst neue und alte Artikel,
+eine Übersicht sowie eine normale LP. Erst danach identische Inline-Regeln
+gezielt aus Publisher-Vorlagen und Contentful-Entwürfen entfernen; keine
+Artikel veröffentlichen. layout-v1, layout-v2 und `runtime/` bleiben unverändert.

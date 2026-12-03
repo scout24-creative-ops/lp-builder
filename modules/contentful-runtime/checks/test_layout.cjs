@@ -6,7 +6,7 @@ const {createHash}=require('node:crypto');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'../../..');
 const layout=JSON.parse(fs.readFileSync(path.join(root,'modules/layout.json'),'utf8'));
-const stylesheets=['modules/contentful-runtime/lpbuilder-bridge.css','releases/contentful/layout-v1/lpbuilder-bridge.css','releases/contentful/layout-v2/lpbuilder-bridge.css'];
+const stylesheets=['modules/contentful-runtime/lpbuilder-bridge.css','releases/contentful/layout-v1/lpbuilder-bridge.css','releases/contentful/layout-v2/lpbuilder-bridge.css','releases/contentful/layout-v3/lpbuilder-bridge.css'];
 const library=fs.readFileSync(path.join(root,'modules/component-library.html'),'utf8');
 let browser;
 (async()=>{
@@ -68,5 +68,5 @@ let browser;
   }
   }
   console.log('Development and layout-v2 editorial markers survive the host reset on desktop and mobile.');
-  console.log('Development and both release versions align Hero content at 10 viewport boundaries (60 combinations); protected runtime remains unchanged.');
+  console.log('Development and all three release versions align Hero content at 10 viewport boundaries (80 combinations); protected runtime remains unchanged.');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{await browser?.close()});
