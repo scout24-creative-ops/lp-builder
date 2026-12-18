@@ -41,13 +41,16 @@ class Sources(unittest.TestCase):
         self.assertNotIn('max-width: 1157px',css)
         self.assertIn('max-width: 1157px',(ROOT/'runtime/contentful/lpbuilder-bridge.css').read_text())
 
-    def test_all_33_modules_pass_the_existing_guard(self):
-        self.assertEqual(33,len(CANON))
+    def test_all_30_modules_pass_the_existing_guard(self):
+        self.assertEqual(30,len(CANON))
         for name,block in CANON.items():
             with self.subTest(module=name):self.assertEqual([name],validator.validate(page(block)))
 
-    def test_retired_teaser_is_unavailable_for_new_pages(self):
-        self.assertNotIn('teaser-2col', json.loads((ROOT/'modules/catalog.json').read_text())['modules'])
+    def test_retired_modules_are_unavailable_for_new_pages(self):
+        catalog=json.loads((ROOT/'modules/catalog.json').read_text())
+        self.assertTrue({'teaser-2col', 'handbook-category-card', 'handbook-step-media',
+                         'static-inline-svg-diagram-section'}.isdisjoint(catalog['modules']))
+        self.assertNotIn('static-inline-svg-diagram', catalog['components'])
 
     def test_existing_teaser_remains_valid_but_cannot_be_added(self):
         archived=(ROOT/'skill/references/retired-modules.html').read_text()

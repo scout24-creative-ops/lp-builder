@@ -39,8 +39,6 @@ Zahlen und Struktur beziehen sich auf die tatsächliche Vorlage, nicht auf eine 
 | `counter-animated` | Genau drei vollständige Fakten, Zahlenklasse fix, `aria-live="off"`, bestehende Animation |
 | `card-carousel` | Mindestens eine vollständige Karte; ganze Karten dürfen ergänzt/entfernt werden; Controls/Track/Dots unverändert |
 | `accordion` | Vollständige Frage-Antwort-Paare dürfen ergänzt/entfernt werden; native Trigger/Panel/ARIA-Beziehungen und IDs erhalten |
-| `handbook-category-card` | Artikel-/Kartenfragment, optionale Beschreibung, mindestens ein vollständiger Kategorienlink; keine neuen CTA/Bilder/Grid |
-| `handbook-step-media` | Text-links/Medien-rechts-Grid; optionale Nummer/Überschrift, Liste/Hinweis und Screenshot nur gemäß vollständigem dokumentiertem Vertrag |
 | `steps-3col` | Genau drei vollständige Schritte mit Nummern 1–3 und Verbindern |
 | `steps-4col` | Genau vier vollständige Schritte mit Nummern 1–4 und Verbindern |
 | `callout--base` | Bestehende Callout-Struktur, CTA und dokumentierte positive Checkmark-Inhalte |
@@ -54,7 +52,6 @@ Zahlen und Struktur beziehen sich auf die tatsächliche Vorlage, nicht auf eine 
 | `content-cards-2col` | Genau zwei vollständige Karten mit kanonischen Medien-Slots |
 | `content-cards-3col` | Genau drei vollständige Karten mit kanonischen Medien-Slots |
 | `action-tiles_rle` | Kanonische Action-Tiles-Struktur, vier vollständige Kacheln und geschützte Icons |
-| `static-inline-svg-diagram-section` | Kanonische Sektion/Figure; geliefertes statisches SVG nur gemäß SVG-Policy; Vektoren und Quelldaten unverändert erhalten |
 
 ## Entscheidung vor einer Änderung
 
@@ -70,7 +67,7 @@ Führe den mitgelieferten lokalen Prüfer am **vollständigen tatsächlich zu sp
 python3 <skill-verzeichnis>/scripts/validate_modules.py <vollstaendige-seite.html>
 ```
 
-Bei Änderungen an einer bestehenden Seite mit `teaser-2col` zusätzlich `--existing-html <unveränderte-originalseite.html>` übergeben. So bleiben vorhandene Teaser prüfbar, ohne dass der Builder weitere einfügt. Die Kompatibilitätsvorlage gilt nur für die Prüfung, nicht für den Seitenbau.
+Bei Änderungen an einer bestehenden Seite mit einem bereits vorhandenen, eingestellten Modul zusätzlich `--existing-html <unveränderte-originalseite.html>` übergeben. So bleiben vorhandene Module prüfbar, ohne dass der Builder weitere einfügt. Die Kompatibilitätsvorlage gilt nur für die Prüfung, nicht für den Seitenbau.
 
 Nur bei einer neuen Standarddemo zusätzlich `--new-page cf` oder `--new-page blueprint` übergeben. Damit wird die sechsmodulige Ausgangsfolge geprüft. Bei später ausdrücklich beauftragtem komplettem Modultausch diese Startfolge nicht erneut erzwingen.
 

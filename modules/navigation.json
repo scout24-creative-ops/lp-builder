@@ -1,0 +1,125 @@
+[
+  {
+    "id": "heros",
+    "label": "Heros",
+    "modules": [
+      "hero-bleed-flex",
+      "hero-bleed-flex-centered",
+      "hero-split"
+    ]
+  },
+  {
+    "id": "teaser",
+    "label": "Teaser",
+    "modules": [
+      "teaser-split-image-right",
+      "teaser-split-image-left",
+      "teaser-3col",
+      "teaser-4col",
+      "teaser-split-colour-image-right",
+      "teaser-split-colour-image-left",
+      "content-cards-2col",
+      "content-cards-3col",
+      "card-carousel"
+    ]
+  },
+  {
+    "id": "offers",
+    "label": "Auswahl & Angebote",
+    "modules": [
+      "pricing-list",
+      "choice-card-list",
+      "choice-card-expand-list",
+      "b2b-package-list"
+    ]
+  },
+  {
+    "id": "process",
+    "label": "Steps",
+    "modules": [
+      "steps-3col",
+      "steps-4col"
+    ]
+  },
+  {
+    "id": "benefits",
+    "label": "Benefits",
+    "modules": [
+      "benefits-2col",
+      "benefits-3col"
+    ]
+  },
+  {
+    "id": "accordion",
+    "label": "Accordion",
+    "modules": [
+      "accordion"
+    ]
+  },
+  {
+    "id": "counter",
+    "label": "Counter",
+    "modules": [
+      "counter-animated"
+    ]
+  },
+  {
+    "id": "video",
+    "label": "Video",
+    "modules": [
+      "video--youtube"
+    ]
+  },
+  {
+    "id": "callouts",
+    "label": "Callouts",
+    "modules": [
+      "callout--base",
+      "callout--illu",
+      "callout--expert"
+    ]
+  },
+  {
+    "id": "service-tiles",
+    "label": "Service Tiles",
+    "modules": [
+      "servicetiles"
+    ]
+  },
+  {
+    "id": "tables",
+    "label": "Tables",
+    "modules": [
+      "product-comparison-table"
+    ]
+  },
+  {
+    "id": "action-tiles",
+    "label": "Action Tiles",
+    "modules": [
+      "action-tiles_rle"
+    ]
+  },
+  {
+    "id": "sticky-footer",
+    "label": "Sticky Footer",
+    "modules": [
+      "lp-sticky-footer"
+    ]
+  },
+  {
+    "id": "buttons-links",
+    "label": "Buttons & Links",
+    "modules": [],
+    "elementGroups": [
+      {
+        "label": "Buttons & Links",
+        "layout": "stack",
+        "elements": [
+          "buttons",
+          "chevron-link"
+        ]
+      }
+    ]
+  }
+]

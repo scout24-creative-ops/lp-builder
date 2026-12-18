@@ -8,6 +8,7 @@ import re
 SKILL = Path(__file__).resolve().parent
 ROOT = SKILL.parent
 SOURCES = {
+    'module-navigation.json': 'modules/navigation.json',
     'layout.json': 'modules/layout.json',
     'component-library.html': 'modules/component-library.html',
     'module-guards.md': 'modules/module-guards.md',
@@ -25,6 +26,11 @@ def outputs():
     components=re.findall(r'LP_COMPONENT_START:\s*([\w-]+)',library)
     if len(modules)!=len(set(modules)) or sorted(modules)!=sorted(ends):
         raise ValueError('Incomplete or duplicate module markers')
+    navigation=json.loads(result[SKILL/'references/module-navigation.json'])
+    listed=[m for page in navigation for m in page['modules']]
+    elements=[e for page in navigation for group in page.get('elementGroups',[]) for e in group['elements']]
+    if len(listed)!=len(set(listed)) or set(listed)!=set(modules) or not set(elements)<=set(components):
+        raise ValueError('Navigation must match the active module and component inventory')
     catalog={'source':'modules/component-library.html','modules':modules,'components':components,
              'site':'www','excluded':'Scaling Editorial and magazine use their separate Publisher; old prototypes are in the dated private archive.'}
     result[ROOT/'modules/catalog.json']=json.dumps(catalog,indent=2)+'\n'

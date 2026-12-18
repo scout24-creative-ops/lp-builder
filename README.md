@@ -4,7 +4,7 @@ Aktive Contentful-Module und Skill an einer Stelle; bestehende AEM-Seiten behalt
 
 | Bereich | Inhalt |
 | --- | --- |
-| [modules](modules/) | 33 Page Modules, 13 Komponenten, Modulgrenzen und Entwicklungs-Runtime |
+| [modules](modules/) | 30 Page Modules, 12 Komponenten, Modulgrenzen und Entwicklungs-Runtime |
 | [templates](templates/) | Building Policy, neutraler Blueprint und CF-Testbauplan |
 | [skill](skill/) | Vollständiges eigenständiges Paket des funktionierenden LP-Builders |
 | [projects](projects/) | Kompatibilitätsbeispiel und Herkunfts-/Archivnachweise |
