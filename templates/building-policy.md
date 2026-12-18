@@ -26,7 +26,6 @@
   - [hero-split](#hero-split)
   - [product-comparison-table](#product-comparison-table)
   - [video--youtube](#video--youtube)
-  - [teaser-2col](#teaser-2col)
   - [teaser-3col](#teaser-3col)
   - [teaser-4col](#teaser-4col)
   - [teaser-split-image-right](#teaser-split-image-right)
@@ -242,20 +241,6 @@ Runtime:
 
 Accessibility:
 - Preserve play-button label, iframe title, poster semantics and visible privacy notice.
-
-## teaser-2col
-
-Editable:
-- H2 and the two complete article title/body/media/CTA content sets.
-
-Counts:
-- Exactly two article blocks.
-
-Locked:
-- Two-to-one responsive grid; no card surface requirement.
-
-Media:
-- Per-card 4:3 media.
 
 ## teaser-3col
 

@@ -249,7 +249,7 @@ def match_one(choices, actual, module, path):
     raise ValueError(module + ': Kein vollständiger dokumentierter Wiederholungsblock bei ' + path)
 
 
-def validate(html, new_page=None):
+def validate(html, new_page=None, existing_html=None):
     all_nodes = list(walk(Parser(html).root))
     ids = [n.attrs['id'] for n in all_nodes if 'id' in n.attrs]
     if len(ids) != len(set(ids)):
@@ -283,6 +283,14 @@ def validate(html, new_page=None):
         raise ValueError('Neue Demo benötigt die sechs kanonischen Module in Bauplan-Reihenfolge')
     library = (Path(__file__).resolve().parents[1] / 'references/component-library.html').read_text()
     canon = {m[1]: m[2] for m in BLOCK.finditer(library)}
+    retired_path = Path(__file__).resolve().parents[1] / 'references/retired-modules.html'
+    retired = {m[1]: m[2] for m in BLOCK.finditer(retired_path.read_text())}
+    original_names = [m[1] for m in BLOCK.finditer(existing_html or '')]
+    for name in retired:
+        count = sum(m[1] == name for m in blocks)
+        if count > original_names.count(name):
+            raise ValueError('Eingestelltes Modul darf nicht neu hinzugefügt werden: ' + name)
+    canon.update(retired)
     checked = []
     for m in blocks:
         name = m[1]
@@ -317,10 +325,13 @@ def validate(html, new_page=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('html', type=Path)
-    p.add_argument('--new-page', choices=['cf', 'blueprint'])
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument('--new-page', choices=['cf', 'blueprint'])
+    mode.add_argument('--existing-html', type=Path, help='Unveränderte, zuvor gelesene Originalseite')
     a = p.parse_args()
     try:
-        checked = validate(a.html.read_text(), a.new_page)
+        checked = validate(a.html.read_text(), a.new_page,
+                           a.existing_html.read_text() if a.existing_html else None)
     except (ValueError, OSError) as e:
         print('BLOCKIERT: ' + str(e), file=sys.stderr)
         return 1

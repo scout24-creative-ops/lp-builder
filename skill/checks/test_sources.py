@@ -41,10 +41,22 @@ class Sources(unittest.TestCase):
         self.assertNotIn('max-width: 1157px',css)
         self.assertIn('max-width: 1157px',(ROOT/'runtime/contentful/lpbuilder-bridge.css').read_text())
 
-    def test_all_34_modules_pass_the_existing_guard(self):
-        self.assertEqual(34,len(CANON))
+    def test_all_33_modules_pass_the_existing_guard(self):
+        self.assertEqual(33,len(CANON))
         for name,block in CANON.items():
             with self.subTest(module=name):self.assertEqual([name],validator.validate(page(block)))
+
+    def test_retired_teaser_is_unavailable_for_new_pages(self):
+        self.assertNotIn('teaser-2col', json.loads((ROOT/'modules/catalog.json').read_text())['modules'])
+
+    def test_existing_teaser_remains_valid_but_cannot_be_added(self):
+        archived=(ROOT/'skill/references/retired-modules.html').read_text()
+        block=validator.BLOCK.search(archived)[0]
+        self.assertEqual(['teaser-2col'],validator.validate(page(block),existing_html=page(block)))
+        with self.assertRaisesRegex(ValueError, 'teaser-2col'):
+            validator.validate(page(block))
+        with self.assertRaisesRegex(ValueError, 'teaser-2col'):
+            validator.validate(page(block+block),existing_html=page(block))
 
     def test_steps_cannot_lose_a_step(self):
         raw=validator.BLOCK.search(CANON['steps-3col'])[2]

@@ -27,7 +27,6 @@ Zahlen und Struktur beziehen sich auf die tatsächliche Vorlage, nicht auf eine 
 | `hero-split` | 50/50-Split, genau ein H1 und ein CTA, bestehendes Bild |
 | `product-comparison-table` | 1–4 durchgängig ausgerichtete Planspalten, wiederholte Kopf-/CTA-Zeilen, native Details und bekannte Statuszellen; ursprüngliche Silber/Gold/Bronze-Reihenfolge erhalten |
 | `video--youtube` | Poster/Play/Player-Struktur, Video-ID-Slot, vorhandene Labels und Privacy-Hinweis; kein geladener iframe-src vor Nutzerklick |
-| `teaser-2col` | Genau zwei vollständige Artikel, bestehendes Grid |
 | `teaser-3col` | Genau drei vollständige Artikel, 3/2/1-Grid |
 | `teaser-4col` | Vier vollständige Artikel und kanonisches Grid |
 | `teaser-split-image-right` | Zwei Spalten, Bild rechts; bestehende Eyebrow optional |
@@ -70,6 +69,8 @@ Führe den mitgelieferten lokalen Prüfer am **vollständigen tatsächlich zu sp
 ```bash
 python3 <skill-verzeichnis>/scripts/validate_modules.py <vollstaendige-seite.html>
 ```
+
+Bei Änderungen an einer bestehenden Seite mit `teaser-2col` zusätzlich `--existing-html <unveränderte-originalseite.html>` übergeben. So bleiben vorhandene Teaser prüfbar, ohne dass der Builder weitere einfügt. Die Kompatibilitätsvorlage gilt nur für die Prüfung, nicht für den Seitenbau.
 
 Nur bei einer neuen Standarddemo zusätzlich `--new-page cf` oder `--new-page blueprint` übergeben. Damit wird die sechsmodulige Ausgangsfolge geprüft. Bei später ausdrücklich beauftragtem komplettem Modultausch diese Startfolge nicht erneut erzwingen.
 

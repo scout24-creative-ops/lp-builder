@@ -6,7 +6,7 @@ Entwicklung und Veröffentlichung liegt im Repo `design-library`.
 
 ## Bereiche und Quellen
 
-- `modules/`: aktuelle Component Library mit 34 Page Modules und 13 Komponenten,
+- `modules/`: aktuelle Component Library mit 33 Page Modules und 13 Komponenten,
   Modulgrenzen, benötigte Medienquellen und gesonderte Contentful-Runtime-Entwicklung.
 - `templates/`: Building Policy, neutraler Blueprint und separater CF-Testbauplan.
 - `skill/`: vollständiges eigenständiges Paket des funktionierenden Builders.
